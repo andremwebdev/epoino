@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>E poi no</title>
+<meta name="theme-color" content="#ffe14d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="E poi no">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: delirio annunciato con totale serietà, poi annullato
+   IDEA: un biglietto di un piano diabolico, timbrato in rosso "E POI NO"
+   PICTURE: la scheda dello scherzo, grande, con il timbro che cade sopra
+   COLOUR and TYPE: giallo elettrico, nero, rosso timbro; Archivo Black + Inter
+   LAYOUT: titolo piccolo, scheda al centro, pulsanti, storico sotto */
+:root{color-scheme:light dark;--bg:light-dark(#ffe14d,#17150a);--ink:light-dark(#111,#fff6c7);--card:light-dark(#fffdf2,#24210f);--red:#e8261c;--mute:light-dark(#4a4320,#c9bf86);--line:light-dark(#111,#fff6c7)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.band{padding:max(env(safe-area-inset-top),24px) max(5vw,16px) max(env(safe-area-inset-bottom),32px)}
+.wrap{max-width:720px;margin:0 auto}
+h1,.joke{font-family:"Archivo Black",system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="band"><div class="wrap">
+
+<style>
+.hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(32px,7vw,48px)}
+.cnt{font-size:14px;color:var(--mute)}
+.card{position:relative;margin-top:22px;background:var(--card);border:3px solid var(--line);border-radius:22px;box-shadow:8px 8px 0 var(--line);padding:clamp(22px,5vw,40px);min-height:300px;display:flex;flex-direction:column;justify-content:center}
+.lab{font-size:13px;font-weight:600;color:var(--mute);margin-bottom:12px}
+.joke{font-size:clamp(24px,5vw,36px)}
+.stamp{position:absolute;right:clamp(10px,4vw,30px);bottom:clamp(10px,3vw,22px);font:900 clamp(26px,6vw,40px)/1 "Archivo Black",sans-serif;color:var(--red);border:4px solid var(--red);border-radius:10px;padding:6px 12px;transform:rotate(-8deg);opacity:0}
+.stamp.on{animation:stamp .35s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes stamp{from{opacity:0;transform:rotate(-8deg) scale(2.4)}to{opacity:.92;transform:rotate(-8deg) scale(1)}}
+.joke-wrap{padding-bottom:56px}
+</style>
+<div class="hd"><h1>E poi no</h1><span class="cnt" id="cnt"></span></div>
+<div class="card">
+  <div class="lab" id="lab">Piano n. 1</div>
+  <div class="joke-wrap"><p class="joke" id="joke">Premi il pulsante per ricevere un piano geniale.</p></div>
+  <div class="stamp" id="stamp">E POI NO</div>
+</div>
+
+<style>
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+button{font:600 17px Inter,sans-serif;min-height:52px;padding:0 24px;border-radius:999px;border:3px solid var(--line);cursor:pointer;color:var(--ink);background:var(--card)}
+button.go{background:var(--red);border-color:var(--red);color:#fff;flex:1 1 220px;font-family:"Archivo Black",sans-serif;font-size:19px}
+button:active{transform:translate(2px,2px)}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.toast{min-height:22px;font-size:14px;color:var(--mute);margin-top:10px}
+</style>
+<div class="btns">
+  <button class="go" id="go">Dammi un piano</button>
+  <button id="copy">Copia</button>
+</div>
+<div class="toast" id="toast"></div>
+
+<style>
+h2{font:400 20px "Archivo Black",sans-serif;margin:30px 0 10px}
+ol{margin:0;padding-left:1.3em;display:grid;gap:8px}
+li{font-size:15px}
+li b{color:var(--red);white-space:nowrap}
+.empty{color:var(--mute);font-size:15px}
+.foot{margin-top:32px;font-size:13px;color:var(--mute)}
+</style>
+<h2>Piani annullati di recente</h2>
+<div id="hist"><p class="empty">Ancora nessuno. Il mondo è salvo per pigrizia.</p></div>
+<p class="foot">Scherzi effettivamente realizzati da tutti gli utenti: 0. Precisione dell'annullamento: 100%.</p>
+
+</div></main>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const pick = a => a[Math.floor(Math.random()*a.length)];
+
+const FIXED = [
+  'Compra la Luna a un’asta online e intestala al tuo gatto',
+  'Dichiara guerra alla Svizzera con un esercito di 400 piccioni addestrati al karate',
+  'Sostituisci tutta l’acqua della piscina comunale con brodo di pollo bollente',
+  'Ruba la Gioconda e rimpiazzala con un tuo selfie con la stessa identica espressione',
+  'Proclama il pianerottolo repubblica indipendente e chiedi un seggio all’ONU',
+  'Brevetta il colore blu e fai causa al cielo per violazione di copyright',
+  'Organizza il matrimonio tra la Torre di Pisa e la Tour Eiffel, e celebralo tu',
+  'Chiama la NASA dicendo che c’è un alieno nel tuo frigo e vuole la password del Wi-Fi',
+  'Sposta il Natale ad agosto con un decreto firmato col pennarello',
+  'Insegna diritto tributario al tuo pesce rosso e fallo assumere da un commercialista',
+  'Annuncia in classe che la gravità da lunedì è in sciopero',
+  'Svuota l’Oceano Atlantico con un cucchiaino per vedere cosa c’è sotto',
+  'Diventa imperatore del Sacro Romano Impero comprandolo usato su Subito',
+  'Trasforma l’autostrada in una pista da bowling lunga 400 chilometri',
+  'Costruisci un igloo in piazza con 12 tonnellate di gelato al pistacchio',
+  'Sostituisci l’inno nazionale con il verso di una capra in loop per tre ore',
+  'Iscrivi tuo nonno alle Olimpiadi nella disciplina “lancio della lavatrice”',
+  'Presentati a scuola come tuo gemello arrivato dal 2087 per avvisarti che hai lasciato il gas acceso nel 2087',
+  'Convinci il preside che la scuola è stata comprata da IKEA e va rimontata entro venerdì',
+  'Adotta 3.000 lumache e falle votare tutte all’assemblea di condominio',
+  'Prenota tutti i posti a sedere d’Italia per la tua lezione di yoga sul tetto',
+  'Dipingi il Monte Bianco di arancione fluo perché “era troppo anonimo”',
+  'Fonda una compagnia aerea che vola solo all’indietro',
+  'Mangia un’intera Fiat Panda pezzo per pezzo per vincere una scommessa con un gabbiano',
+  'Riempi il Colosseo di palline colorate e trasformalo nella piscina di un fast food',
+  'Fai credere a tutto il paese che il sole è stato spento per manutenzione',
+  'Rapisci la nebbia della pianura padana e chiedi un riscatto in cotolette',
+  'Vendi il Duomo di Milano a un turista convinto che sia un tostapane gigante',
+  'Assumi 50 mimi per seguire il prof e imitarlo in silenzio per tutta la lezione',
+  'Annuncia la tua candidatura a sindaco della Luna, con un programma basato sui formaggi'
+];
+
+const A = ['Fai finta di','Annuncia a tutti che stai per','Giura solennemente di','Organizza in segreto un piano per','Convinci tutta la classe ad aiutarti a','Scrivi un comunicato stampa in cui dichiari di','Sveglia i vicini alle 4 per dire che vuoi'];
+const B = ['comprare all’asta','rubare con un cucchiaino','trasformare in gelato','teletrasportare in salotto','sposare in diretta TV','far candidare alle elezioni','dipingere di arancione fluo','fare causa a','addestrare al kung fu','spedire per posta prioritaria','mettere in affitto su Airbnb','girare un film d’amore con'];
+const C = ['la Luna','il Colosseo','tutti i piccioni d’Europa','il Monte Bianco','l’Oceano Pacifico','un intero IKEA','il sole','la Torre di Pisa','il preside','la nebbia della pianura padana','12.000 galline','un vulcano attivo','il Polo Nord','la Statua della Libertà'];
+const D = ['usando solo un monopattino','travestito da frigorifero','entro martedì','con l’aiuto di 400 criceti addestrati','cantando l’inno di un paese inventato','senza mai sbattere le palpebre','pagando tutto in tappi di bottiglia','con un elicottero fatto di cartone','in pigiama di velluto','mentre reciti la Divina Commedia al contrario','scortato da 30 lama in giacca e cravatta'];
+
+const make = () => Math.random() < 0.5 ? pick(FIXED) : `${pick(A)} ${pick(B)} ${pick(C)} ${pick(D)}`;
+
+let n = 0, cur = '', hist = [];
+try { n = +localStorage.getItem('epn-n') || 0; } catch(e) {}
+const showCnt = () => $('cnt').textContent = `Piani annullati: ${n}`;
+showCnt();
+
+function go(){
+  let t; do { t = make(); } while (t === cur);
+  cur = t; n++;
+  try { localStorage.setItem('epn-n', n); } catch(e) {}
+  showCnt();
+  $('lab').textContent = `Piano n. ${n}`;
+  $('joke').textContent = t + '…';
+  const s = $('stamp'); s.classList.remove('on'); void s.offsetWidth;
+  setTimeout(() => s.classList.add('on'), 500);
+  hist.unshift(t); hist = hist.slice(0, 8);
+  $('hist').innerHTML = '<ol>' + hist.map(h => `<li>${h.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'})[c])}, <b>e poi no</b>.</li>`).join('') + '</ol>';
+  $('toast').textContent = '';
+}
+$('go').addEventListener('click', go);
+
+$('copy').addEventListener('click', async () => {
+  if (!cur) { $('toast').textContent = 'Prima genera un piano.'; return; }
+  try { await navigator.clipboard.writeText(`${cur}, e poi no.`); $('toast').textContent = 'Copiato. Mandalo a qualcuno, e poi no. Anzi sì.'; }
+  catch(e) { $('toast').textContent = 'Copia non riuscita: tieni premuto sul testo per copiarlo.'; }
+});
+
+try { if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{}); } catch(e) {}
+}
+</script>
+</body>
+</html>
